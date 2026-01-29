@@ -1,33 +1,65 @@
-/* Reset et variables */
+/* --- REMPLACE JUSTE LE DÉBUT DE TON FICHIER PAR ÇA --- */
 :root {
-    --primary-color: #003781;
-    --secondary-color: #ffffff;
-    --third-color : #2196F3;
-    --four-color : #4CAF50;
-    --five-color : #FF9800;
+    /* Couleurs de base (Mode Clair) */
+    --primary-color: #1644a8;
+    --secondary-color: #008cff;
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
     --text-color: #333333;
-    --light-bg: #F5F5F5;
-    --shadow: 0 2px 10px rgba(0,0,0,0.1);
-    --border-radius: 8px;
-    --transition: all 0.3s ease;
+    --text-muted: #666666;
+    --border-color: #eeeeee;
+    --shadow: 0 2px 10px rgba(255, 255, 255, 0.116);
+    --glow: none;
+    --transition: 0.3s ease;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* LE MODE SOMBRE (Néon & Dark) */
+[data-theme="dark"] {
+    --bg-color: #000000;          /* Fond NOIR PUR */
+    --card-bg: #1a1a1a;           /* Boites GRIS FONCÉ */
+    --text-color: #ffffff;        /* Texte BLANC */
+    --text-muted: #bbbbbb;        /* Texte gris clair */
+    --border-color: #333333;      /* Bordures discrètes */
+    
+    /* Tes couleurs Flashy */
+    --primary-color: #ff8800;     /* BLEU CYAN FLUO */
+    --secondary-color: #ff8800;   /* ROSE FLUO (pour les survols) */
+    
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.7); /* Ombre noire profonde */
+    --glow: 0 0 10px rgba(0, 242, 255, 0.993); /* Petit effet de lumière */
 }
 
-html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-}
-
+/* Mise à jour du Body pour utiliser les variables */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
+    
     color: var(--text-color);
-    background-color: var(--secondary-color);
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Style du bouton Switch (à ajouter dans ton CSS) */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+#theme-toggle:hover {
+    background: var(--primary-color);
+    color: white;
 }
 
 /* Utilitaires */
@@ -603,7 +635,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: #003781;
+    background: #000000b6;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1016,7 +1048,7 @@ body {
 }
 
 .modal-sae-header {
-    background: linear-gradient(135deg, var(--primary-color), #2f1ec4);
+    background-color: #000000;
     color: white;
     padding: 25px 30px;
     border-radius: 15px 15px 0 0;
@@ -1066,7 +1098,7 @@ body {
 .evaluation-section {
     margin-bottom: 30px;
     padding: 25px;
-    background: #f8f9fa;
+    background: #4e4d4d31;
     border-radius: 10px;
     border-left: 4px solid var(--primary-color);
 }
@@ -1370,4 +1402,419 @@ body {
 
 .image-close:hover {
     color: #6bc4ff;
+}
+
+/* --- NOUVEAUX STYLES POUR LA SECTION A PROPOS --- */
+
+/* Mise en page en grille */
+.about-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.about-text-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.about-text-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Bloc CV Spécial */
+.cv-container {
+    margin-top: 20px;
+}
+
+.cv-card {
+    background: linear-gradient(135deg, #ffffff 0%, #e3ebfd 100%);
+    border: 2px solid var(--primary-color);
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: var(--transition);
+}
+
+.cv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 55, 129, 0.2);
+}
+
+.cv-icon {
+    font-size: 3rem;
+    color: #e74c3c; /* Couleur PDF rouge */
+}
+
+.cv-content h4 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-size: 1.2rem;
+}
+
+.btn-cv {
+    margin-top: 10px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Soft Skills Tags */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.skill-tag {
+    background: white;
+    color: var(--primary-color);
+    padding: 8px 15px
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    transition: var(--transition);
+}
+
+.skill-tag:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Centres d'intérêt */
+.hobbies-grid {
+    display: flex;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.hobby-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 100px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.hobby-item:hover {
+    transform: translateY(-3px);
+}
+
+.hobby-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.hobby-item span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Responsive pour la nouvelle section */
+@media (max-width: 900px) {
+    .about-grid-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .cv-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .hobbies-grid {
+        justify-content: center;
+    }
+}
+
+
+/* --- COLLE CECI TOUT À LA FIN DE TON FICHIER (APRÈS LA LIGNE 1552) --- */
+
+/* Force le fond noir et le texte blanc sur tout le site */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Force l'apparence des BOITES en gris foncé avec bordure */
+.sae-card, 
+.competence-card, 
+.about-text-card, 
+.bilan-card, 
+.resource-category,
+.modal-sae-content,
+.modal-content {
+    background-color: var(--card-bg) !important; /* Force le gris */
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+/* Force les TITRES en Bleu Néon */
+h1, h2, h3, .section-title, .hero-title, .sae-content h3 {
+    color: var(--primary-color) !important;
+}
+
+/* Effet "Flashy" quand on passe la souris sur une boite */
+.sae-card:hover, 
+.competence-card:hover {
+    border-color: var(--primary-color) !important;
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2) !important; /* Lueur bleue */
+}
+
+/* Les boutons : Noir sur Bleu Néon */
+.btn-primary, button.primary {
+    background-color: var(--primary-color) !important;
+    color: #000000 !important; /* Texte noir pour lire sur le fluo */
+    font-weight: bold;
+}
+
+/* Boutons au survol : Deviennent Rose Néon */
+.btn-primary:hover, button.primary:hover {
+    background-color: var(--secondary-color) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 20px var(--secondary-color) !important;
+}
+
+/* Menu de navigation sombre */
+.navbar, nav {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Liens du menu */
+.nav-link {
+    color: var(--text-color) !important;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+/* ==========================================================================
+   CORRECTIFS SPÉCIFIQUES POUR LE MODE SOMBRE (A COLLER À LA FIN)
+   ========================================================================== */
+
+/* 1. Force le fond NOIR sur la page d'accueil (Hero) */
+[data-theme="dark"] .hero-section {
+    background: #000000 !important;
+    background-image: none !important; /* Supprime le dégradé blanc si présent */
+}
+
+/* 2. La boite CV en Gris Foncé + Bordure Néon */
+[data-theme="dark"] .cv-card {
+    background: var(--card-bg) !important; /* Gris foncé (#1a1a1a) */
+    border: 2px solid var(--primary-color) !important; /* Bordure Bleu Néon */
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+/* 3. Les bulles "Savoir-être" (Tags) */
+[data-theme="dark"] .skill-tag {
+    background-color: var(--card-bg) !important;
+    color: var(--primary-color) !important; /* Texte Bleu Néon */
+    border: 1px solid var(--primary-color) !important;
+}
+
+[data-theme="dark"] .skill-tag:hover {
+    background-color: var(--primary-color) !important;
+    color: #000000 !important; /* Texte noir au survol */
+}
+
+/* 4. Le détail des SAÉ (La fenêtre Modale) */
+[data-theme="dark"] .modal-sae-content, 
+[data-theme="dark"] .modal-content {
+    background-color: var(--card-bg) !important; /* Gris foncé */
+    color: #ffffff !important;
+    border: 1px solid var(--primary-color);
+}
+
+/* Les sous-parties dans le détail des SAÉ (Évaluations) */
+[data-theme="dark"] .evaluation-section {
+    background-color: #fffbfbd2 !important; /* Presque noir pour contraster */
+    border-left: 4px solid var(--secondary-color) !important; /* Ligne Rose */
+    color: #000000 !important;
+}
+
+/* 5. Petit bonus : Les titres dans les modales et CV */
+[data-theme="dark"] .cv-content h4,
+[data-theme="dark"] .evaluation-section h3 {
+    color: var(--primary-color) !important;
+}
+
+/* ==========================================================================
+   CORRECTIFS POUR LA PROJECTION ET LE FOOTER
+   ========================================================================== */
+
+/* 1. Fond des boîtes de projection (Court, Moyen, Long terme) */
+[data-theme="dark"] .timeline-future,
+[data-theme="dark"] .timeline-item-future {
+    background-color: var(--card-bg) !important; /* Gris foncé */
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .timeline-content-future {
+    background-color: #1a1a1a !important;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 10px;
+}
+
+/* 2. Titres de la projection en Bleu Néon */
+[data-theme="dark"] .timeline-content-future h4 {
+    color: var(--primary-color) !important;
+    text-shadow: var(--glow);
+}
+
+/* 3. Description de la projection en gris clair */
+[data-theme="dark"] .timeline-content-future p {
+    color: var(--text-muted) !important;
+}
+
+/* 4. Les petits marqueurs (points) de la frise en Rose Néon pour varier */
+[data-theme="dark"] .timeline-marker-future {
+    background-color: var(--secondary-color) !important;
+    box-shadow: 0 0 8px var(--secondary-color);
+}
+
+/* 5. Le Footer (tout en bas) */
+[data-theme="dark"] .footer {
+    background-color: #000000 !important; /* Noir pur */
+    color: var(--text-muted) !important;
+    border-top: 1px solid var(--border-color);
+    padding: 20px 0;
+}
+
+/* Bonus : Si tu as un graphique d'évolution (chart) */
+[data-theme="dark"] .evolution-chart {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color);
+}
+
+/* Style pour les badges AC dans les cartes SAÉ */
+.sae-ac-list {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.ac-badge {
+    background-color: #e0f2f1;
+    color: #00695c;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid #b2dfdb;
+    cursor: help; /* Affiche une info-bulle au survol si ajouté */
+}
+
+/* Style pour la validation dans la section Compétences */
+.ac-progress .progress-bar {
+    background-color: #e9ecef;
+    border-radius: 4px;
+    height: 8px;
+    width: 100%;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.ac-progress .progress-fill {
+    background-color: #2ecc71; /* Vert validation */
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease-in-out;
+}
+
+.ac-label i {
+    color: #2ecc71;
+    margin-right: 5px;
+}
+
+/* --- SECTION PROJECTION (CADRE SANS BARRE BLEUE) --- */
+
+.projection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+/* Style du cadre uniforme */
+.projection-card {
+    background-color: var(--card-bg) !important;
+    padding: 30px;
+    border-radius: 12px;
+    /* Bordure fine sur tout le tour */
+    border: 1.5px solid var(--border-color) !important; 
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.projection-card:hover {
+    transform: translateY(-5px); /* Petit effet de flottement au survol */
+}
+
+/* Typographie */
+.projection-card h3 {
+    color: var(--primary-color);
+    font-size: 1.35rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color); /* Ligne de séparation interne optionnelle */
+    padding-bottom: 10px;
+}
+
+.projection-card p {
+    font-size: 1.1rem !important;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Liste à puces minimaliste */
+.proj-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.proj-list li {
+    padding: 5px 0;
+    color: var(--text-color);
+}
+
+.proj-list li::before {
+    content: "•";
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block; 
+    width: 1em;
+}
+
+/* Mode Sombre : On garde la bordure mais on l'adapte */
+[data-theme="dark"] .projection-card {
+    border-color: rgba(255, 255, 255, 0.1) !important;
 }
