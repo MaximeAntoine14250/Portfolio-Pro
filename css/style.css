@@ -1897,3 +1897,28 @@ h1, h2, h3, .section-title, .hero-title, .sae-content h3 {
         grid-template-columns: 1fr;
     }
 }
+
+.sae-intro {
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+}
+
+.sae-intro-box {
+    background:  rgba(165, 162, 162, 0.288);
+    border-left: 4px solid #3344cc;
+    padding: 5px 30px;
+    border-radius: 12px;
+}
+
+.sae-intro-box h2 {
+    color: #3344cc;
+    margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+.sae-intro-box p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
